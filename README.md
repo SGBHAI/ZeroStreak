@@ -24,7 +24,7 @@ built this for hack club crescent. no login walls, no accounts, just open the pa
 
 ## running it
 - Just check it out live on github pages at https://sgbhai.github.io/ZeroStreak/
-OR
+- OR
 - put all four files in the same folder and open `index.html`, or run a quick local server:
 
 ```bash
