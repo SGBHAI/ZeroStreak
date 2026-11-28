@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZeroStreak</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="crt-overlay"></div>
+
+  <main class="screen" id="arena">
+    <div class="top-bar">
+      <div class="hud">
+        <div class="brand">
+          <span class="dot"></span>
+          <h1>ZEROSTREAK</h1>
+        </div>
+        <div class="status-badge" id="threat-badge">THREAT LEVEL: 1 // CALM</div>
+        <div class="idle-reset-timer" id="idle-reset-timer">LEVEL RESET TO 1 IN 10M 00S</div>
+      </div>
+
+      <div class="telemetry">
+        <div class="timer-box">
+          <span class="label">ACTIVE SURVIVAL STREAK</span>
+          <div class="timer" id="streak-timer">00:00.0</div>
+        </div>
+        <div class="stats-row">
+          <div>BEST: <span id="best-streak">00:00.0</span></div>
+          <div>RESETS: <span id="reset-count">0</span></div>
+        </div>
+      </div>
+
+      <div class="ai-console">
+        <p id="ai-dialogue">"System nominal. Do not touch the core."</p>
+      </div>
+    </div>
+
+    <div id="shield-layer" class="shield-layer hidden"></div>
+
+    <div id="decoy-layer" class="decoy-layer"></div>
+
+    <div class="button-rig" id="button-rig">
+      <button type="button" id="big-red-button" class="big-red-button" aria-label="ZeroStreak Big Red Button">
+        <span class="btn-top">RESET</span>
+        <span class="btn-sub">DO NOT PRESS</span>
+      </button>
+    </div>
+
+    <div class="bottom-bar">
+      <div class="identity-bar">
+        <input
+          type="text"
+          id="callsign-input"
+          maxlength="20"
+          placeholder="Optional handle (blank = random User #ID)"
+          autocomplete="off"
+        />
+        <button type="button" id="sound-toggle" class="icon-btn" title="Toggle Audio">SFX: ON</button>
+      </div>
+
+      <div class="log-panel">
+        <div class="log-header">
+          <span>LAST 5 STREAK BREAKERS</span>
+          <span class="live-tag">LIVE FEED</span>
+        </div>
+        <ul id="log-list" class="log-list"></ul>
+      </div>
+    </div>
+  </main>
+
+  <script src="audio.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
