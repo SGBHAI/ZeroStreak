@@ -23,11 +23,10 @@ built this for hack club crescent. no login walls, no accounts, just open the pa
 - `main.js` — streak timer, threat levels, decoy/lock logic, idle timer, local storage stuff
 
 ## running it
-
+— Just check it out live on github pages at https://sgbhai.github.io/zerostreak/
+OR
 put all four files in the same folder and open `index.html`, or run a quick local server:
 
 ```bash
 python -m http.server 8000
 then go to http://localhost:8000 
-
-— or just check it out live on github pages at https://sgbhai.github.io/zerostreak/
