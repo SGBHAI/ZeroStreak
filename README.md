@@ -1,32 +1,33 @@
 # ZeroStreak
 
-okay so the whole idea here is simple: there's a big red button keeping a survival streak alive and the moment you press it, the streak dies and the button gets mad at you.
+ZeroStreak is a tiny arcade game built around one bad idea: keep a streak going while a big red button does everything it can to get in your way. Press the real button and your run ends. Press the wrong one, and things get worse.
 
-built this for hack club crescent. no login walls, no accounts, just open the page and start clicking or trying to survive.
+I made it for Hack Club Crescent. There’s nothing to sign up for; open the page and play.
 
-## what it actually does
+## How it plays
 
-- starts chill at threat level 1, then escalates into clones, locks, dodging, and full screen chaos.
-- decoy buttons look identical to the real one (`RESET / DO NOT PRESS`), dodge around when you hover, and clicking them wipes your streak with zero credit—and they don't just vanish if you hit them.
-- lock stages force you to break locks in strict order (`01`, `02`, `03`...), with a roaming lock and a dodging lock later on.
-- every lock you break adds another decoy up to a cap of 15.
-- if nobody touches anything for 10 mins, threat level and decoys drop back to level 1 (there's a countdown showing when that happens).
-- optional name box at the bottom—type whatever handle you want, or leave it blank and it gives you a random `User #xxxxx` every time.
-- keeps track of the last 5 streak breakers, total resets, and best streak in `localStorage`.
-- synth sound effects made with web audio api (toggleable with `SFX: ON/OFF` if your ears need a break).
+- The threat starts low, then ramps up with decoy buttons, ordered locks, and moving targets.
+- Decoys look like the real button and try to dodge your cursor. Pressing one ends the current run.
+- Clear locks in order. Later levels add a drifting lock and one that dodges when you get close.
+- Breaking locks adds more decoys, up to 15.
+- Leave the game alone for 10 minutes and the threat level drops back to 1.
+- Add a name if you like; otherwise, the game gives you a random `User #xxxxx` name.
+- Your best streak, reset count, and recent breakers are saved in this browser.
+- Sound effects are synthesized with the Web Audio API. Turn them off with the SFX button.
 
-## files
+## Run it
 
-- `index.html` — layout and ui elements
-- `style.css` — full-screen arena, crt scanlines, red button styling, shake/meltdown effects
-- `audio.js` — sound effects generator
-- `main.js` — streak timer, threat levels, decoy/lock logic, idle timer, local storage stuff
-
-## running it
-- Just check it out live on github pages at https://sgbhai.github.io/ZeroStreak/
-- OR
-- put all four files in the same folder and open `index.html`, or run a quick local server:
+Play it on [GitHub Pages](https://sgbhai.github.io/ZeroStreak/), or serve the project folder locally:
 
 ```bash
 python -m http.server 8000
-then go to http://localhost:8000 
+```
+
+Then open <http://localhost:8000>.
+
+## The files
+
+- `index.html` holds the page layout.
+- `style.css` styles the arena, button, and screen effects.
+- `main.js` runs the streak timer, threat levels, decoys, and locks.
+- `audio.js` generates the sound effects.

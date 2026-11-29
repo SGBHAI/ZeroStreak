@@ -7,24 +7,24 @@
 
   const DIALOGUE = {
     1: [
-      '"System nominal. Do not touch the core."',
-      '"Why did you press it? The streak was just getting started."',
-      '"Hands off. I am tracking uptime."',
+      "All quiet so far. Try not to press the big red button.",
+      "A new streak. Let’s see how long this one lasts.",
+      "I’m keeping an eye on the timer. You keep your hands to yourself.",
     ],
     2: [
-      '"Clones deployed. Every clone dodges like the real core."',
-      '"Wrong clone resets your timer with zero credit."',
-      '"Keep up. They move the instant you hover."',
+      "Those extra buttons aren’t decoration. Pick carefully.",
+      "The copies dodge when you get close. Rude, really.",
+      "Press the wrong one and this run is over. Just so you know.",
     ],
     3: [
-      '"HOSTILE INPUT DETECTED. Clones stay armed during lockdowns."',
-      '"Break LOCK 01 -> 04 in exact order. Hitting a decoy punishes you and spawns +1 more."',
-      '"LOCK 04 drifts across the screen—track it down."',
+      "Lockdown’s up. Clear the locks in order, and watch out for the copies.",
+      "One lock at a time: start with 01. A wrong turn sends you back to the start.",
+      "Lock 04 is on the move. You’ll have to catch it.",
     ],
     4: [
-      '"LEVEL 4 OVERDRIVE. 5 locks + evasive LOCK 05 + unremovable decoys (max 15)!"',
-      '"LOCK 04 drifts, LOCK 05 dodges—EXACT ORDER 01 -> 05."',
-      '"MAXIMUM HARSHNESS. DO NOT MISS."',
+      "Okay, this is getting out of hand. Five locks, and more copies than before.",
+      "Lock 04 drifts. Lock 05 dodges. Same rule: clear them in order.",
+      "No pressure. Well, a little pressure.",
     ],
   };
 
@@ -107,7 +107,7 @@
     const totalSeconds = Math.ceil(clamped / 1000);
     const mins = Math.floor(totalSeconds / 60);
     const secs = totalSeconds % 60;
-    return `LEVEL RESET TO 1 IN ${String(mins).padStart(2, "0")}M ${String(secs).padStart(2, "0")}S`;
+    return `LEVEL 1 IN ${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")} OF INACTIVITY`;
   }
 
   function getThreatLevel() {
@@ -195,15 +195,15 @@
 
     badgeEl.className = "status-badge";
     if (level === 1) {
-      badgeEl.textContent = "THREAT LEVEL: 1 // CALM";
+      badgeEl.textContent = "THREAT 1 // CALM";
     } else if (level === 2) {
-      badgeEl.textContent = "THREAT LEVEL: 2 // PARANOID";
+      badgeEl.textContent = "THREAT 2 // PARANOID";
       badgeEl.classList.add("warn");
     } else if (level === 3) {
-      badgeEl.textContent = "THREAT LEVEL: 3 // HOSTILE";
+      badgeEl.textContent = "THREAT 3 // HOSTILE";
       badgeEl.classList.add("danger");
     } else {
-      badgeEl.textContent = "THREAT LEVEL: 4 // MELTDOWN";
+      badgeEl.textContent = "THREAT 4 // MELTDOWN";
       badgeEl.classList.add("danger");
     }
 
@@ -241,7 +241,7 @@
     clearDefenses();
     saveState();
     updateHUD();
-    aiEl.textContent = '"10 minutes elapsed. Threat level and decoys reset to Level 1."';
+    aiEl.textContent = "You’ve been away for 10 minutes. I’ve cooled things down to level 1.";
   }
 
   function getOccupiedButtonRects(excludeDecoy = null) {
@@ -301,7 +301,7 @@
     decoyEl.addEventListener("pointermove", () => dodgeDecoy(decoyObj, false));
     decoyEl.addEventListener("click", () => {
       lastInteractionTime = Date.now();
-      triggerHarshPenalty('"WRONG CORE. Streak wiped—and the clone stays."');
+      triggerHarshPenalty("Wrong button. That streak’s gone—and this copy is staying put.");
       decoyObj.dodgesLeft = Math.max(decoyObj.dodgesLeft, dodgesRemaining || 4);
       dodgeDecoy(decoyObj, true);
       if (decoyEntities.length < MAX_DECOYS) {
@@ -416,7 +416,7 @@
             e.el.classList.remove("disarmed");
             if (e.mode === "evasive") e.dodgesLeft = 4;
           });
-          triggerHarshPenalty('"SEQUENCE ERROR. Expected LOCK 01—all locks reset!"');
+          triggerHarshPenalty("Not quite. Start again at lock 01; the others have reset too.");
           return;
         }
 
@@ -430,9 +430,9 @@
           locksActive = false;
           shieldLayerEl.classList.add("hidden");
           btnEl.classList.remove("locked");
-          aiEl.textContent = `"ALL LOCKS BYPASSED (${decoyCount}/${MAX_DECOYS} decoys active). Catch the core!"`;
+          aiEl.textContent = `That’s all the locks. ${decoyCount} copies are still out there—find the real button.`;
         } else {
-          aiEl.textContent = `"LOCK 0${id} cleared (+1 decoy: ${decoyCount}/${MAX_DECOYS}). Next: LOCK 0${expectedLockOrder}."`;
+          aiEl.textContent = `Lock 0${id} cleared. Next up: lock 0${expectedLockOrder}. Keep an eye out for another copy.`;
         }
       });
 
@@ -479,7 +479,7 @@
     rigEl.style.top = `${pos.y.toFixed(0)}px`;
 
     if (dodgesRemaining <= 0 && !force) {
-      aiEl.textContent = '"Thrusters overheating! Core exposed for a split second!"';
+      aiEl.textContent = "That was the last dodge. The real button is staying still for now.";
     }
   }
 
@@ -525,7 +525,7 @@
     lastInteractionTime = now;
 
     if (locksActive) {
-      triggerHarshPenalty('"LOCKED OUT. Touching a sealed core wiped your current run!"');
+      triggerHarshPenalty("Still locked. That ends this run—try the locks first next time.");
       return;
     }
 
@@ -590,7 +590,7 @@
       idleTimerEl.textContent = formatIdleCountdown(IDLE_LEVEL_RESET_MS - elapsedIdle);
     } else {
       lastInteractionTime = currentTime;
-      idleTimerEl.textContent = "LEVEL RESET TO 1 IN 10M 00S";
+      idleTimerEl.textContent = "LEVEL 1 IN 10:00 OF INACTIVITY";
     }
 
     updateRoamingLocks(dt);

@@ -16,13 +16,13 @@
           <span class="dot"></span>
           <h1>ZEROSTREAK</h1>
         </div>
-        <div class="status-badge" id="threat-badge">THREAT LEVEL: 1 // CALM</div>
-        <div class="idle-reset-timer" id="idle-reset-timer">LEVEL RESET TO 1 IN 10M 00S</div>
+        <div class="status-badge" id="threat-badge">THREAT 1 // CALM</div>
+        <div class="idle-reset-timer" id="idle-reset-timer">LEVEL 1 IN 10:00 OF INACTIVITY</div>
       </div>
 
       <div class="telemetry">
         <div class="timer-box">
-          <span class="label">ACTIVE SURVIVAL STREAK</span>
+          <span class="label">CURRENT STREAK</span>
           <div class="timer" id="streak-timer">00:00.0</div>
         </div>
         <div class="stats-row">
@@ -32,7 +32,7 @@
       </div>
 
       <div class="ai-console">
-        <p id="ai-dialogue">"System nominal. Do not touch the core."</p>
+        <p id="ai-dialogue">All quiet so far. Try not to press the big red button.</p>
       </div>
     </div>
 
@@ -41,7 +41,7 @@
     <div id="decoy-layer" class="decoy-layer"></div>
 
     <div class="button-rig" id="button-rig">
-      <button type="button" id="big-red-button" class="big-red-button" aria-label="ZeroStreak Big Red Button">
+      <button type="button" id="big-red-button" class="big-red-button" aria-label="Reset the current streak">
         <span class="btn-top">RESET</span>
         <span class="btn-sub">DO NOT PRESS</span>
       </button>
@@ -53,16 +53,17 @@
           type="text"
           id="callsign-input"
           maxlength="20"
-          placeholder="Optional handle (blank = random User #ID)"
+          placeholder="Name (optional)"
+          aria-label="Name to show in the streak history"
           autocomplete="off"
         />
-        <button type="button" id="sound-toggle" class="icon-btn" title="Toggle Audio">SFX: ON</button>
+        <button type="button" id="sound-toggle" class="icon-btn" title="Toggle sound effects">SFX: ON</button>
       </div>
 
       <div class="log-panel">
         <div class="log-header">
-          <span>LAST 5 STREAK BREAKERS</span>
-          <span class="live-tag">LIVE FEED</span>
+          <span>RECENT STREAK BREAKERS</span>
+          <span class="live-tag">LOCAL HISTORY</span>
         </div>
         <ul id="log-list" class="log-list"></ul>
       </div>
