@@ -31,3 +31,7 @@ Then open <http://localhost:8000>.
 - `style.css` styles the arena, button, and screen effects.
 - `main.js` runs the streak timer, threat levels, decoys, and locks.
 - `audio.js` generates the sound effects.
+
+## AI Usage
+
+AI was only used for ideas for the levels and to critique my work and tell me what to improve. No AI was used for writing the code—it's fully handwritten across the HTML, CSS, and JS files. Since the Hackatime process glitched out while this was in progress, only a small fraction of time was recorded. Either way, no AI was used for the code—you can check out my portfolio at https://sgbhai.pages.dev to see my other systems-level and scratch-built projects, so I don't need AI to write basic web game logic for me.
